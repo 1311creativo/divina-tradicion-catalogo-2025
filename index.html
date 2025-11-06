@@ -4,282 +4,342 @@
   <meta charset="UTF-8" />
   <title>Catálogo 2025 • Divina Tradición</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Ponche crema, hallacas mixtas, lomo negro, cestas navideñas y más. Sabor que se comparte. Envíos en Maracaibo y San Francisco." />
-
-  <!-- Open Graph / Compartir -->
-  <meta property="og:title" content="Catálogo 2025 • Divina Tradición" />
-  <meta property="og:description" content="Ponche crema, hallacas mixtas, lomo negro, cestas navideñas y más. Sabor que se comparte." />
-  <meta property="og:type" content="website" />
-  <!-- Reemplaza estas URLs si subes una imagen/URL real -->
-  <meta property="og:image" content="https://example.com/preview.jpg" />
-  <meta property="og:url" content="https://example.com/catalogo-2025" />
-
-  <!-- Tipografías -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     :root{
-      --bg:#fff8ef;
-      --panel:#fdf6ed;
-      --brand-100:#f5e2c4;
-      --brand-200:#e5c58e;
-      --text:#6b3e05;
-      --accent:#d08d2c;
-      --accent-strong:#bc6308;
-      --badge-bg:#ffe8cc;
-      --badge-br:#f0c996;
-      --danger:#b3261e;
-      --shadow: 0 2px 10px #efd7b8;
+      --verde:#0d3d2e;        /* verde oscuro del PDF */
+      --verde-2:#1e5a45;      /* variación */
+      --dorado:#d2b47a;
+      --crema:#fff8ef;
+      --blanco:#ffffff;
+      --gris:#f5f5f5;
+      --texto:#0d0d0d;
+      --acento:#e53935;       /* para acentos mínimos si hiciera falta */
     }
     *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);}
-    body{font-family:'Inter','Segoe UI',Arial,sans-serif; line-height:1.5; font-size:16px;}
-    a{color:inherit}
+    html,body{margin:0;padding:0;font-family:'Inter',system-ui,Arial,sans-serif;color:#2b2b2b;background:var(--crema)}
+    h1,h2,h3{font-family:'Playfair Display',serif;color:var(--verde);margin:0 0 .35em}
+    img{max-width:100%;display:block}
 
-    /* Navbar */
-    .nav{
-      position:sticky; top:0; z-index:1000;
-      background:#ffffffd9; backdrop-filter:saturate(180%) blur(10px);
-      border-bottom:1px solid #f0d9b8;
-    }
-    .nav-inner{
-      max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:10px 16px;
-    }
-    .brand{display:flex; align-items:center; gap:10px; font-weight:700; color:#9a5a0a;}
-    .brand .logo{
-      width:32px;height:32px; border-radius:8px; background:linear-gradient(135deg,#ffd9a6,#f5c27a); border:1px solid #f0c996;
-      box-shadow:0 2px 6px #00000010;
-    }
-    .menu{display:flex; gap:14px; flex-wrap:wrap;}
-    .menu a{
-      text-decoration:none; padding:8px 10px; border-radius:8px; color:#8f5706; font-weight:600;
-    }
-    .menu a:hover{background:#fff1e6}
+    /* Contenedor general */
+    .container{max-width:1100px;margin:0 auto;padding:16px}
 
-    header{
-      background: var(--brand-100);
-      padding: 3.2em 1em 2em 1em;
-      text-align:center; border-bottom:2px solid var(--brand-200);
+    /* Hero (Portada tipo PDF) */
+    .hero{
+      background:linear-gradient(135deg,#0f4433,#154c3a);
+      color:#fff;
+      padding:48px 16px 24px;
     }
-    h1,h2{font-family:'Playfair Display', serif; color:#9a5a0a; margin:0.2em 0;}
-    h1{font-size:2.4em; letter-spacing:0.3px;}
-    .slogan{font-size:1.1em; font-weight:700; color:var(--accent-strong); margin-top:0.3em;}
-    header p{max-width:900px; margin:0.5em auto 0; color:#8f5706;}
-
-    main{padding: 1.5em 1em;}
-    section{max-width:1100px; margin: 1.25em auto; background: var(--panel); padding: 1.75em; border-radius: 14px; box-shadow: 0 2px 10px #efd7b8;}
-    h2{font-size:1.6em; color:var(--accent); margin-bottom:0.6em;}
-
-    .grid{
-      display:grid; gap:16px;
-      grid-template-columns: repeat(12,1fr);
+    .hero .container{display:grid;gap:24px;grid-template-columns: 1.2fr .8fr;align-items:center}
+    .hero h1{font-size:46px;color:#fff;line-height:1.05}
+    .hero p{opacity:.95}
+    .hero .slogan{font-weight:700;margin-top:8px}
+    .hero .tagline{margin-top:8px}
+    .hero-card{
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15);
+      border-radius:16px; padding:16px
     }
-    .span-12{grid-column: span 12;}
-    .span-6{grid-column: span 6;}
-    .span-4{grid-column: span 4;}
-    @media (max-width: 900px){
-      .span-6{grid-column: span 12;}
-      .span-4{grid-column: span 12;}
+    .hero .bottles{filter: drop-shadow(0 10px 24px rgba(0,0,0,.35));}
+
+    @media(max-width:900px){
+      .hero .container{grid-template-columns:1fr}
     }
 
-    .producto{
-      background:#fff; border:1px solid #f0d9b8; border-radius:12px; padding:14px 16px;
-      box-shadow: 0 2px 10px #efd7b855; margin-bottom:8px;
+    /* Secciones genéricas */
+    section{padding:28px 0}
+    .section-title{
+      display:flex; align-items:center; gap:10px; margin-bottom:16px;
     }
-    .destacado{font-weight:800; color:#e76f23; font-size:1.05em;}
-    .datos{display:block; font-size:0.98em; color:#623808; margin-top:6px;}
-    .badge{display:inline-block; background:var(--badge-bg); color:#8a4b0b; padding:5px 9px; border-radius:999px; font-size:0.9em; margin:4px 6px 0 0; border:1px solid var(--badge-br);}
-
-    .importante{
-      background: linear-gradient(180deg, #fff1e6, #ffe5d1);
-      border-left:6px solid var(--accent-strong);
-      padding: 1em 1.1em; border-radius: 8px; color:#6b3e05; margin: 1em 0;
+    .section-title .bar{width:10px; height:28px; background:var(--verde); border-radius:3px}
+    .panel{
+      background:#fff; border:1px solid #e9e4d9; border-radius:14px; padding:18px;
+      box-shadow:0 6px 24px rgba(13,61,46, .06)
     }
 
-    /* Listas */
-    ul{list-style:none; padding-left:0; margin:0.5em 0;}
-    ul li{position:relative; padding-left:1.4em; margin:0.45em 0;}
-    ul li::before{content:"•"; position:absolute; left:0; color:var(--accent); font-weight:700;}
-    .rojo{color:var(--danger); font-weight:600;}
+    /* Tarjetas de producto estilo PDF */
+    .grid{display:grid;gap:18px;grid-template-columns: repeat(12,1fr)}
+    .span-4{grid-column:span 4}
+    .span-6{grid-column:span 6}
+    .span-12{grid-column:span 12}
+    @media(max-width:900px){
+      .span-4,.span-6{grid-column:span 12}
+    }
+    .product{
+      position:relative; background:#fff; border:1px solid #e8e0cf; border-radius:16px; overflow:hidden;
+      padding:16px; display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    .product .title{font-size:22px; color:var(--verde); font-weight:800}
+    .product .desc{color:#3b3b3b; font-size:15px}
+    .product .media{display:flex; align-items:center; justify-content:center; padding:6px}
+    .product .media img{max-height:300px; object-fit:contain}
+    .sticker{
+      position:absolute; right:14px; top:14px;
+      background: radial-gradient(circle at 30% 30%, #5aa177, #2f6b52);
+      color:#fff; width:70px; height:70px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px;
+      box-shadow:0 8px 18px rgba(0,0,0,.25);
+    }
+    .note{font-size:13.5px; color:#234d3d; background:#e7f1ec; border-left:4px solid #2f6b52; padding:10px; border-radius:8px}
+
+    /* Bloques “métodos de pago” estilo tarjetas verdes */
+    .pay-card{
+      background: linear-gradient(135deg, #0f3f30, #1a5b46);
+      color:#fff; border-radius:14px; padding:18px; position:relative; overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+    .pay-card h3{color:#fff}
+    .pay-grid{display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(260px,1fr));}
 
     /* Cestas */
-    .cestas{display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;}
-    .cesta{
-      background:#fff; border:1px solid #f0d9b8; border-radius:12px; padding:16px;
-      box-shadow:0 2px 10px #efd7b855;
-    }
-    .cesta strong{color:#9a5a0a; font-size:1.05em;}
-
-    /* CTA */
-    .btn{
-      display:inline-block; background:#25D366; color:#fff; text-decoration:none;
-      padding:12px 16px; border-radius:10px; font-weight:700; box-shadow:0 2px 6px #00000020;
-    }
-    .btn:hover{filter:brightness(0.95);}
-
-    footer{
-      padding: 2em 1em; background: var(--brand-100); text-align:center; color: var(--accent-strong); border-top: 2px solid var(--brand-200);
-    }
-    .contacto{margin-top:10px; color:#8f5706;}
-
-    /* Mobile tweaks */
-    @media (max-width: 600px){
-      h1{font-size:2em;}
-      h2{font-size:1.35em;}
-      body{font-size:17px; line-height:1.55;}
-      header{padding: 2.2em 1em 1.4em;}
-      section{margin: 1em auto; padding: 1.25em;}
-      .menu{gap:6px}
-      .menu a{padding:8px}
+    .basket{display:grid; gap:14px; grid-template-columns: 1fr 1fr}
+    @media(max-width:900px){ .basket{grid-template-columns:1fr} }
+    .basket .box{background:#fff; border:1px solid #e8e0cf; border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,.08)}
+    .basket .box img{width:100%; height:auto}
+    .basket .content{padding:14px}
+    .price-sticker{
+      position:absolute; right:14px; top:14px; width:78px; height:78px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:20px;
+      background: radial-gradient(circle at 30% 30%, #64b17f, #2f6b52);
+      box-shadow:0 8px 20px rgba(0,0,0,.25)
     }
 
-    /* Suave scroll */
-    html{scroll-behavior:smooth}
+    footer{background:var(--verde); color:#fff; text-align:center; padding:28px 16px; margin-top:16px}
+    footer a{color:#fff; text-decoration:underline}
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
-        <span>Divina Tradición</span>
+  <!-- Portada estilo PDF -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <h1>CATÁLOGO 2025 · Divina Tradición</h1>
+        <p class="slogan">“Sabor que se comparte”</p>
+        <p class="tagline">El valor de la cocina es muy importante. Compartimos los sabores que nos representan y nos conectan con nuestra verdadera identidad.</p>
+        <p><b>Nilgey González Fernández</b></p>
       </div>
-      <div class="menu" role="navigation" aria-label="Secciones">
-        <a href="#productos">Productos</a>
-        <a href="#cestas">Cestas</a>
-        <a href="#entrega">Entrega</a>
-        <a href="#pagos">Pagos</a>
-        <a href="#contacto">Contacto</a>
+      <div class="bottles">
+        <!-- Reemplaza por la foto portada del PDF -->
+        <img src="woman_with_ponche_crema.png" alt="Divina Tradición - Ponche Crema" />
       </div>
     </div>
-  </nav>
+  </section>
 
-  <header>
-    <h1>Divina Tradición</h1>
-    <p class="slogan">Sabor que se comparte • Catálogo 2025</p>
-    <p><strong>Nilgey González Fernández</strong></p>
-    <p>El valor de la cocina es muy importante. Compartimos los sabores que nos representan y nos conectan con nuestra verdadera identidad. ¡Gracias por confiar en nosotros!</p>
-  </header>
+  <div class="container">
 
-  <main>
-    <!-- Productos -->
-    <section id="productos">
-      <h2>Productos Destacados</h2>
+    <!-- Ponche Crema 1L (como en PDF) -->
+    <section>
+      <div class="section-title"><div class="bar"></div><h2>Ponche Crema</h2></div>
+      <div class="product">
+        <div class="media">
+          <img src="ponche_crema_bottle.png" alt="Ponche crema 1L" />
+        </div>
+        <div>
+          <div class="title">PONCHE CREMA · 1 LITRO</div>
+          <p class="desc">Sin aditivos, ni colorantes. Ingredientes: Agua, Leche en Polvo Completa, Vainilla, Creme Caramel, Licor, Leche Condensada. 14 GL.</p>
+          <p class="note">El producto se entrega en bolsa ecológica, tarjeta de recomendaciones, tag de regalo (Para/De) y mezclador o marca copas. Puede realizarse sin alcohol bajo pedido.</p>
+        </div>
+        <div class="sticker">$20</div>
+      </div>
+    </section>
 
+    <!-- Ponche Crema 500ml -->
+    <section>
+      <div class="product">
+        <div class="media">
+          <img src="ponche_crema_bottle.png" alt="Ponche crema 500ml" />
+        </div>
+        <div>
+          <div class="title">PONCHE CREMA · 500 ML</div>
+          <p class="desc">Sin aditivos, ni colorantes. 14 GL. Presentación pequeña.</p>
+          <p class="note">Entrega con la misma presentación ecológica y accesorios. Puede realizarse sin alcohol bajo pedido.</p>
+        </div>
+        <div class="sticker">$12</div>
+      </div>
+    </section>
+
+    <!-- Hallacas, Lomo, Ensalada, Torta, Arroz (puedes duplicar este patrón para cada uno) -->
+    <section>
       <div class="grid">
         <div class="span-6">
-          <div class="producto">
-            <span class="destacado">Ponche Crema</span><br/>
-            Sin aditivos ni colorantes. Ingredientes: Agua, leche en polvo, vainilla, creme caramel, licor, leche condensada.
-            <div class="datos">
-              <span class="badge">1 L</span>
-              <span class="badge">500 ml</span>
-              <span class="badge">14 GL</span>
-              <span class="badge">Opcional sin alcohol</span>
-              <span class="badge">Bolsa ecológica</span>
-              <span class="badge">Tarjeta</span>
-              <span class="badge">Mezclador</span>
+          <div class="product">
+            <div class="media"><img src="hallacas_pile.png" alt="Hallacas Mixtas" /></div>
+            <div>
+              <div class="title">HALLACAS MIXTAS</div>
+              <p class="desc">Guiso con 3 proteínas (carne, pollo y cerdo). Peso: 250–260 g. Personalización por pedido.</p>
             </div>
+            <div class="sticker">$4</div>
           </div>
         </div>
 
         <div class="span-6">
-          <div class="producto">
-            <span class="destacado">Hallacas Mixtas</span><br/>
-            Guiso con tres proteínas (carne, pollo y cerdo). Peso: 250–260 gr.<br/>
-            Personalización por pedido.
+          <div class="product">
+            <div class="media"><img src="lomo_negro_container.png" alt="Lomo Negro" /></div>
+            <div>
+              <div class="title">LOMO NEGRO</div>
+              <p class="desc">Ideal para 8–10 comensales. Servicio de 2 rodajas c/u.</p>
+            </div>
+            <div class="sticker">$45</div>
           </div>
         </div>
 
-        <div class="span-4">
-          <div class="producto">
-            <span class="destacado">Lomo Negro</span><br/>
-            Ideal para 8 o 10 comensales. Entrega en porciones de 2 rodajas.
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="ensalada_navidena_container.png" alt="Ensalada Navideña grande" /></div>
+            <div>
+              <div class="title">ENSALADA NAVIDEÑA · GRANDE</div>
+              <p class="desc">Ideal para 15–20 comensales.</p>
+            </div>
+            <div class="sticker">$35</div>
           </div>
         </div>
 
-        <div class="span-4">
-          <div class="producto">
-            <span class="destacado">Ensalada Navideña</span><br/>
-            Grande: 15–20 personas • Pequeña: 4–6 personas
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="ensalada_navidena_container.png" alt="Ensalada Navideña pequeña" /></div>
+            <div>
+              <div class="title">ENSALADA NAVIDEÑA · PEQUEÑA</div>
+              <p class="desc">Ideal para 4–6 comensales.</p>
+            </div>
+            <div class="sticker">$15</div>
           </div>
         </div>
 
-        <div class="span-4">
-          <div class="producto">
-            <span class="destacado">Torta Tres Leches</span><br/>
-            Grande para 12–15 personas. Variedades: Tradicional, Manjar Blanco, Dulce de Lechosa con Piña.
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="tres_leches_cake_large.png" alt="Torta Tres Leches grande" /></div>
+            <div>
+              <div class="title">TORTA DE TRES LECHES · GRANDE</div>
+              <p class="desc">Ideal para 12–15 comensales.</p>
+            </div>
+            <div class="sticker">$55</div>
           </div>
         </div>
 
-        <div class="span-12">
-          <div class="producto">
-            <span class="destacado">Arroz con Leche</span><br/>
-            Tradicional, presentaciones de 90 oz y 120 oz.
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="cup_dessert.png" alt="Torta Tres Leches 120oz" /></div>
+            <div>
+              <div class="title">TORTA DE TRES LECHES · 120oz</div>
+              <p class="desc">Presentación individual grande.</p>
+            </div>
+            <div class="sticker">$10</div>
+          </div>
+        </div>
+
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="dessert_cups.png" alt="Manjar Blanco + Dulce de Lechosa 90oz" /></div>
+            <div>
+              <div class="title">MANJAR BLANCO + DULCE DE LECHOSA · 90oz</div>
+              <p class="desc">Se venden juntos.</p>
+            </div>
+            <div class="sticker">$4</div>
+          </div>
+        </div>
+
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="dessert_cups.png" alt="Manjar Blanco + Dulce de Lechosa 120oz" /></div>
+            <div>
+              <div class="title">MANJAR BLANCO + DULCE DE LECHOSA · 120oz</div>
+              <p class="desc">Se venden juntos.</p>
+            </div>
+            <div class="sticker">$8</div>
+          </div>
+        </div>
+
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="arroz_con_leche_cups.png" alt="Arroz con leche 120oz" /></div>
+            <div>
+              <div class="title">ARROZ CON LECHE · 120oz</div>
+              <p class="desc">Tradicional.</p>
+            </div>
+            <div class="sticker">$8</div>
+          </div>
+        </div>
+
+        <div class="span-6">
+          <div class="product">
+            <div class="media"><img src="arroz_con_leche_cups.png" alt="Arroz con leche 90oz" /></div>
+            <div>
+              <div class="title">ARROZ CON LECHE · 90oz</div>
+              <p class="desc">Tradicional.</p>
+            </div>
+            <div class="sticker">$5</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cestas -->
-    <section id="cestas">
-      <h2>Cestas Navideñas</h2>
-      <div class="cestas">
-        <div class="cesta">
-          <strong>Deluxe</strong>
-          <p>Ponche Crema 1LT, pan de jamón, queso amarillo, galletas, whisky Buchanan’s 12 años, turrón, chocolates importados, café, panettone pequeño, nueces, decoración.</p>
+    <!-- Cestas Navideñas -->
+    <section>
+      <div class="section-title"><div class="bar"></div><h2>Cestas Navideñas</h2></div>
+      <div class="basket">
+        <div class="box" style="position:relative">
+          <img src="christmas_gift_basket.png" alt="Cesta Deluxe" />
+          <div class="price-sticker">$150</div>
+          <div class="content">
+            <h3>Deluxe</h3>
+            <p>Ponche Crema 1LT, pan de jamón, queso amarillo, taza de café, galletas de Navidad, whisky Buchanan’s 12 años, turrón, chocolates importados, lata de Pirulín/Ovomaltina, panettone pequeño, nueces, bastones, y decoración.</p>
+          </div>
         </div>
-        <div class="cesta">
-          <strong>Premium</strong>
-          <p>Ponche crema 1LT, 6 hallacas mixtas, panettone grande, galletas, nueces, chocolates importados, café y decoración.</p>
+        <div class="box" style="position:relative">
+          <img src="christmas_basket.png" alt="Cesta Premium" />
+          <div class="price-sticker">$100</div>
+          <div class="content">
+            <h3>Premium</h3>
+            <p>Ponche Crema 1LT, 6 hallacas mixtas, panettone grande, galletas, nueces, chocolates importados, taza de café y decoración.</p>
+          </div>
         </div>
-      </div>
-      <div class="importante">
-        <em>* Las imágenes muestran presentación real, puedes cotizar combinaciones personalizadas.</em>
       </div>
     </section>
 
     <!-- Entrega -->
-    <section id="entrega">
-      <h2>Especificaciones de Entrega</h2>
-      <ul>
-        <li><b>Pick-up (Maracaibo):</b> Entrega inmediata con coordinación previa. Ubicación en Av. Milagro Norte (Google Maps bajo solicitud).</li>
-        <li><b>Delivery (Maracaibo y San Francisco):</b> Zona norte delivery gratis; fuera de zona, pagado por el cliente. Ejemplo zonas: Milagro Norte, Lago Mar Beach, Av. Fuerzas Armadas, Doral Center, Delicias Norte, Monte Bello...</li>
-      </ul>
-      <div class="importante">Consulta disponibilidad y tiempos antes de comprar si tienes dudas.</div>
+    <section>
+      <div class="section-title"><div class="bar"></div><h2>Especificaciones de entrega</h2></div>
+      <div class="panel">
+        <p><b>Pick-up (Maracaibo):</b> Entrega inmediata previa coordinación. Ubicación: Av. Milagro Norte (solicitar Google Maps).</p>
+        <p><b>Delivery (Maracaibo y San Francisco):</b> Zona norte gratis (Milagro Norte, Lago Mar Beach, Av. Fuerzas Armadas, Caminos del Doral, Doral Center, Delicias Norte, La Piccola, La California, 18 de Octubre, Monte Bello). Fuera de zona, pagado por el cliente.</p>
+      </div>
     </section>
 
-    <!-- Pagos -->
-    <section id="pagos">
-      <h2>Métodos de Pago</h2>
-      <ul>
-        <li>Zelle: Rómulo Sergio Ortega Meza (<span class="rojo">ortegax25@hotmail.com</span>)</li>
-        <li>Pago Móvil: Banesco, Nilgey González, CI V-21.360.051, 0412-6952389 (consultar tasa del día)</li>
-        <li>Transferencia Bancaria: Banesco, Nilgey González, CI V-21.360.051, Cuenta 0134-0195-10-1951020068</li>
-        <li>Binance: nilgeygonzalez@gmail.com</li>
-        <li>Efectivo: Solo Maracaibo y San Francisco</li>
-      </ul>
-      <div class="importante">Envía comprobante y tu nombre al hacer el pago para procesar tu pedido rápido.</div>
+    <!-- Pagos estilo tarjetas verdes -->
+    <section>
+      <div class="section-title"><div class="bar"></div><h2>Métodos de pago</h2></div>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <h3>ZELLE</h3>
+          <p>Titular: Rómulo Sergio Ortega Meza<br/>Correo: ortegax_25@hotmail.com</p>
+        </div>
+        <div class="pay-card">
+          <h3>Pago Móvil</h3>
+          <p>Banco: Banesco<br/>Titular: Nilgey González<br/>C.I. V-21.360.051<br/>Tel: 0412-6952389<br/><i>Consultar tasa del día</i></p>
+        </div>
+        <div class="pay-card">
+          <h3>Transferencia bancaria</h3>
+          <p>Banco: Banesco<br/>Titular: Nilgey González<br/>C.I. V-21.360.051<br/>Cuenta: 0134-0195-10-1951020068</p>
+        </div>
+        <div class="pay-card">
+          <h3>Binance</h3>
+          <p>Correo: nilgeygonzalez@gmail.com</p>
+        </div>
+        <div class="pay-card">
+          <h3>Efectivo</h3>
+          <p>Disponible solo en Maracaibo y San Francisco</p>
+        </div>
+      </div>
+      <p style="margin-top:10px" class="note">Por favor, al realizar tu pago, envía el comprobante junto con tu nombre para procesar tu compra más rápido.</p>
     </section>
 
-    <!-- Contacto -->
-    <section id="contacto">
-      <h2>Contacto</h2>
-      <p class="contacto">
-        <b>Teléfono:</b> 0414-6005608<br/>
-        <b>Instagram:</b> <a href="https://instagram.com/divinatradicion" target="_blank" rel="noopener">@divinatradicion</a>
-      </p>
-      <p>
-        <a class="btn" href="https://wa.me/584146005608?text=Hola%20Divina%20Tradici%C3%B3n%2C%20quiero%20cotizar%20mi%20pedido%20del%20Cat%C3%A1logo%202025" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-      </p>
-    </section>
-  </main>
+  </div>
 
   <footer>
-    <p><b>Divina Tradición</b> • <span class="slogan">Sabor que se comparte</span></p>
-    <small>© 2025 Divina Tradición. Todos los derechos reservados.</small>
+    <p><b>Contacto:</b> 0414-6005608 · <b>Instagram:</b> <a href="https://instagram.com/divinatradicion" target="_blank" rel="noopener">@divinatradicion</a></p>
+    <p>“Sabor que se comparte”</p>
   </footer>
 </body>
 </html>
